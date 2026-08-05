@@ -1,24 +1,29 @@
-namespace PokemonBattleSimulator;
-// Deze class representeert een Charmander met zijn eigenschappen en acties.
-public class Charmander
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace PokemonBattleSimulator
 {
-    // properties (eigenschappen)
-    public String Nickname { get; set; }
-    public String Strangth { get; }
-    public String Weakness { get; }
-
-    // Constructor: Knoopt de naam, strength (Fire) en weakness (Water) vast bij aanmaak.
-    public Charmander(String nickname)
+    // Charmander class represents a Pokemon with a nickname, strength, and weakness
+    public class Charmander
     {
-        Nickname = nickname;
-        Strangth = "Fire";
-        Weakness = "Water";
-    }
-    
+        // Properties of the Charmander class
+        public string Nickname { get; set; }
+        public String Strength { get; set; }
+        public String Weakness { get; set; }
 
-    // Method: Voert de battle cry uit door de naam op het scherm te printen.
-    public void Battlecry()
-    {
-        Console.WriteLine($"{Nickname}");
+        // Constructor to initialize a new instance of the Charmander class with a given nickname
+        public Charmander(String petName)
+        {
+            Nickname = petName;
+            Strength = "Fire";
+            Weakness = "Water";
+        }
+        // Method to display the battle cry of the Charmander
+        public void BattleCry(String petName)
+        {
+            Console.WriteLine($"{petName}!");
+        }
+
     }
 }
