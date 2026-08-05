@@ -31,7 +31,7 @@ namespace PokemonBattleSimulator
             }
 
         }
-
+        
         public void ThrowPokeBall(int index)
         {
             if (index < 0 || index >= pokeBelt.Count)
@@ -39,7 +39,7 @@ namespace PokemonBattleSimulator
                 throw new ArgumentOutOfRangeException(nameof(index), "Index must be between 0 and 5.");
             }
             Console.WriteLine($"{TrainerName} throws Pokeball {index + 1}:");
-            pokeBelt[index].ThrowPokeBall();
+            pokeBelt[index].OpenPokeBall();
         }
 
         public void ReturnPokemon(int index)
@@ -49,7 +49,7 @@ namespace PokemonBattleSimulator
                 throw new ArgumentOutOfRangeException(nameof(index), "Index must be between 0 and 5.");
             }
             Console.WriteLine($"{TrainerName} returns Pokeball {index + 1}:");
-            pokeBelt[index].ReturnPokemon();
+            pokeBelt[index].ClosePokeBall();
         }
     }
 }

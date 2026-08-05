@@ -16,7 +16,7 @@ namespace PokemonBattleSimulator
             isOpen = false;
         }
 
-        public void ThrowPokeBall()
+        public void OpenPokeBall()
         {
             isOpen = true;
             Console.WriteLine("PokeBall is thrown and opened!");
@@ -30,7 +30,7 @@ namespace PokemonBattleSimulator
                 Console.WriteLine("Error: No Pokemon inside the PokeBall.");
             }
         }
-        public void ReturnPokemon()
+        public void ClosePokeBall()
         {
             if (isOpen)
             {
