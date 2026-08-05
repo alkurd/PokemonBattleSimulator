@@ -6,6 +6,7 @@ namespace PokemonBattleSimulator
 {
     public class Trainer
     {
+        private Random random = new Random();
         public string TrainerName { get; set; }
         List<PokeBalls> pokeBelt;
 
@@ -20,7 +21,7 @@ namespace PokemonBattleSimulator
             for (int i = 0; i < 2; i++)
             {
                 // Add a new PokeBall with a Charmander, Squirtle, and Bulbasaur to the trainer's belt
-                AddPokeball(new PokeBalls { Content = new Charmander($"Charmander{i + 1}") });
+                AddPokeball(new PokeBalls { Content = new Pokemons($"Charmander{i + 1}") });
                 AddPokeball(new PokeBalls { Content = new Squirtle($"Squirtle{i + 1}") });
                 AddPokeball(new PokeBalls { Content = new Bulbasaur($"Bulbasaur{i + 1}") });
             }
@@ -41,16 +42,19 @@ namespace PokemonBattleSimulator
 
         }
         
-        public void ThrowPokeBall(int index)
+        public PokeBalls ThrowRandomPokeBall()
         {
-            if (index < 0 || index >= pokeBelt.Count)
+            if (pokeBelt.Count == 0)
             {
-                // Ensure that the index is within the valid range of 0 to 5
-                throw new ArgumentOutOfRangeException(nameof(index), "Index must be between 0 and 5.");
+                // Ensure that the trainer has Pokeballs available
+                throw new InvalidOperationException("No Pokeballs available to throw.");
             }
             // Call the OpenPokeBall method of the PokeBalls class to throw the Pokeball and release the Pokemon
-            Console.WriteLine($"{TrainerName} throws Pokeball {index + 1}:");
-            pokeBelt[index].OpenPokeBall();
+            int randomIndex = random.Next(0, pokeBelt.Count);
+            PokeBalls pokeball = GetPokeball(randomIndex);
+            pokeball.OpenPokeBall();
+            pokeBelt.RemoveAt(randomIndex);
+            return pokeball;
         }
 
         public void ReturnPokemon(int index)
@@ -63,6 +67,18 @@ namespace PokemonBattleSimulator
             // Call the ClosePokeBall method of the PokeBalls class to return the Pokemon to the Pokeball
             Console.WriteLine($"{TrainerName} returns Pokeball {index + 1}:");
             pokeBelt[index].ClosePokeBall();
+        }
+
+        public PokeBalls GetPokeball(int index)
+        { 
+            if(index >= 0 && index < pokeBelt.Count)
+            {  
+                return pokeBelt[index]; 
+            }
+            else
+            {
+                throw new ArgumentOutOfRangeException(nameof(index), "Index must be between 0 and 5.");
+            }
         }
     }
 }

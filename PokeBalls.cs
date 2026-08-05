@@ -18,7 +18,7 @@ namespace PokemonBattleSimulator
 
         public PokeBalls()
         {
-            Content = new Charmander("Charmander");
+            Content = new Pokemons("Charmander");
             isOpen = false;
         }
 
