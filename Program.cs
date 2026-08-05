@@ -6,8 +6,10 @@ public class Program
     public static void Main(string[] args)
     {
         bool isRunning = true;
+        // Main loop to run the Pokemon Battle Simulator
         while (isRunning)
         {
+            // Clear the console for a fresh start
             Console.Clear();
             // Create a new instance of the Charmander class
             Console.WriteLine("Welkom to the Pokemon Battle Simulator!");
@@ -23,8 +25,10 @@ public class Program
             String trainer2 = Console.ReadLine();
             Trainer name2 = new Trainer(trainer2);
 
+            // Start the battle simulation
             Console.WriteLine("Battle begins!");
 
+            // Loop through 6 rounds of the battle simulation
             for (int i = 0; i < 6; i++)
             {
                 Console.WriteLine($"Round {i + 1}:");
@@ -41,7 +45,9 @@ public class Program
                 Console.WriteLine("\nPress any key to continue...");
                 Console.ReadKey();
             }
+            // End of the battle simulation
             Console.WriteLine("all 6 Pokemon have been used!");
+            // Ask the user if they want to play again
             Console.Write("Do you want to play again? (y/n):");
             string playAgain = Console.ReadLine();
             if (playAgain.ToLower() != "y")
@@ -49,39 +55,5 @@ public class Program
                 isRunning = false;
             }
         }
-
-
-        //bool isRunning = true;
-        //// Loop to keep the program running until the user decides to quit
-        //while (isRunning)
-
-        //{
-        //    // Call the BattleCry method 10 times
-        //    for (int i = 0; i < 10; i++)
-        //    {
-        //        petName.BattleCry(petName.Nickname);
-        //    }
-        //    // Ask the user to give their Pokemon a new nickname or type 'quit' to exit
-        //    Console.WriteLine("Give your pokemon a new nickname (or type 'quit' to exit:)");
-        //    // Read the new nickname from the console
-        //    string newNickname = Console.ReadLine();
-        //    // Check if the user wants to quit or if the new nickname is empty
-        //    if (string.IsNullOrEmpty(newNickname) || newNickname.ToLower() == "quit")
-        //    {
-        //        isRunning = false;
-        //    }
-        //    else 
-        //    {
-        //        // Update the nickname of the Charmander instance
-        //        petName.Nickname = newNickname;
-        //        // Call the BattleCry method 5 times with the new nickname
-        //        for (int i = 0; i < 5; i++) 
-        //        {
-        //            petName.BattleCry(petName.Nickname);
-        //        }
-        //    }
-        //}
-
-
     }
 }

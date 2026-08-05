@@ -7,8 +7,12 @@ namespace PokemonBattleSimulator
 {
     public class PokeBalls
     {
+        // Properties of the PokeBalls class
+        // hier gerbuikt de PokeBalls class een Charmander object als inhoud
         public Charmander Content { get; set; }
+        
         public bool isOpen { get; private set; }
+        // Constructor to initialize a new instance of the PokeBalls class with a Charmander object as content
 
         public PokeBalls()
         {
@@ -16,6 +20,7 @@ namespace PokemonBattleSimulator
             isOpen = false;
         }
 
+        // Method to open the PokeBall and release the Charmander
         public void OpenPokeBall()
         {
             isOpen = true;
@@ -23,6 +28,7 @@ namespace PokemonBattleSimulator
             ;
             if (Content != null)
             {
+                // gebruik de BattleCry methode van de Charmander class (Composition gebruik)
                 Content.BattleCry(Content.Nickname);
             }
             else
@@ -30,6 +36,8 @@ namespace PokemonBattleSimulator
                 Console.WriteLine("Error: No Pokemon inside the PokeBall.");
             }
         }
+
+        // Method to close the PokeBall and return the Charmander
         public void ClosePokeBall()
         {
             if (isOpen)
