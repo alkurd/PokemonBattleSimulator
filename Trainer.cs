@@ -16,15 +16,18 @@ namespace PokemonBattleSimulator
             // Composition: The Trainer class contains a list of PokeBalls
             //which in turn contain Charmander objects. This demonstrates the "has-a" relationship between the classes.
             pokeBelt = new List<PokeBalls>();
-            for (int i = 0; i < 6; i++)
+            // Add 2 of each Pokemon to the trainer's belt
+            for (int i = 0; i < 2; i++)
             {
-                //
-                Charmander charmander = new Charmander($"Charmander {i + 1}");
-                PokeBalls pokeball = new PokeBalls();
-                pokeball.Content = charmander;
-                AddPokeball(pokeball);
+                // Add a new PokeBall with a Charmander, Squirtle, and Bulbasaur to the trainer's belt
+                AddPokeball(new PokeBalls { Content = new Charmander($"Charmander{i + 1}") });
+                AddPokeball(new PokeBalls { Content = new Squirtle($"Squirtle{i + 1}") });
+                AddPokeball(new PokeBalls { Content = new Bulbasaur($"Bulbasaur{i + 1}") });
             }
+            
         }
+
+
 
         public void AddPokeball(PokeBalls pokeball)
         {

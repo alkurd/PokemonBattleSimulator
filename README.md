@@ -25,6 +25,14 @@ When building the code, I worked in reverse (bottom-up):
 2.	Second, I created PokeBalls.cs.
 3.	Finally, I created Trainer.cs.
 
-
-
-
+# Cheatsheet P3
+What is Inheritance?
+Inheritance is a mechanism in OOP that allows a class to acquire the properties and methods of another class.
+The class that inherits is called the child class or derived class, while the class being inherited from is called the parent class or base class.
+Why do you use Inheritance?
+a. It promotes code reusability by allowing the child class to use the existing code of the parent class.
+b. It establishes a hierarchical relationship between classes, making it easier to understand and maintain the code.
+How do we use inheritance in our code?
+a. We create a base class called `Pokemon` that contains common properties and methods shared by all Pokemon.
+b. We create child classes for specific Pokemon types (e.g., `Charmander`, `Squirtle`, `Bulbasaur`) that inherit from the `Pokemon` base class.
+c. The child classes can override or extend the functionality of the base class as needed, allowing for specialized behavior.
