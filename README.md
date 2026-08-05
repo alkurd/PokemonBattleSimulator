@@ -1,6 +1,6 @@
 	# PokemonBattleSimulator
 
-# Cheatsheet Assignment 1
+# Cheatsheet P1
 
 ### Why use an OOP language?
 An Object-Oriented Programming language helps organize code into small, logical parts called classes. Instead of writing long scripts, OOP groups data and functions together into real-world entities. This makes the code cleaner, reusable, and much easier to debug. It also allows developers to collaborate without breaking each other's code.
@@ -10,6 +10,7 @@ A class is a blueprint that defines data and behaviors. An object is a real inst
 
 *Example:* `Charmander` is the class blueprint, while `myCharmander` named "Fireball" is the real object.
 
+# Cheatsheet P2
 ###What is Composition?
 Composition is a way of working in OOP where you build a bigger object using smaller objects. It represents a "has-a" relationship between objects in memory.
 Why do you use Composition?
