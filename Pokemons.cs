@@ -10,12 +10,16 @@ namespace PokemonBattleSimulator
     public abstract class Pokemon
     {
         // Properties of the Charmander class
-        public string Nickname { get; set; }
-        public String Strength { get; set; }
-        public String Weakness { get; set; }
+        public string Nickname { get; private set; }
+        public Elemant Strength { get; private set; }
+        public Elemant Weakness { get; private set; }
+        public enum Elemant
+        {
+            Fire,Water,leaf
+        }
 
         // een super constructor die de properties van de Pokemon class initialiseerd
-        public Pokemon(String petName, String strength, String weakness)
+        public Pokemon(String petName, Elemant strength, Elemant weakness)
         {
             Nickname = petName;
             Strength = strength;
@@ -30,7 +34,7 @@ namespace PokemonBattleSimulator
     public class Charmander : Pokemon
     {
         // Constructor to initialize a new instance of the Charmander class with a nickname
-        public Charmander(string nickname) : base(nickname, "Fire", "Water")
+        public Charmander(string nickname) : base(nickname, Elemant.Fire, Elemant.Water)
         {
         }
         // Override the BattleCry method to provide a specific implementation for Charmander
@@ -43,7 +47,7 @@ namespace PokemonBattleSimulator
 
     public class Squirtle : Pokemon
     {
-        public Squirtle(string nickname) : base(nickname, "Water", "leaf")
+        public Squirtle(string nickname) : base(nickname, Elemant.Water, Elemant.leaf)
         {
         }
         public override void BattleCry(String nickname)
@@ -54,7 +58,7 @@ namespace PokemonBattleSimulator
 
     public class Bulbasaur : Pokemon
     {
-        public Bulbasaur(string nickname) : base(nickname, "leaf", "Fire")
+        public Bulbasaur(string nickname) : base(nickname, Elemant.leaf, Elemant.Fire)
         {
         }
         public override void BattleCry(String nickname)

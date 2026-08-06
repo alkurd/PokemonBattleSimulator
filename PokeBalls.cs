@@ -5,11 +5,11 @@ using System.Text;
 
 namespace PokemonBattleSimulator
 {
-    public class PokeBalls
+    public sealed class PokeBalls
     {
         // Properties of the PokeBalls class
         // hier gerbuikt de PokeBalls class een Charmander object als inhoud
-        public Pokemon Content { get; set; }
+        public Pokemon Content { get;  private set;}
 
 
         

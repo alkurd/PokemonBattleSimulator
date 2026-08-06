@@ -6,9 +6,10 @@ namespace PokemonBattleSimulator
 {
     public class Trainer
     {
-        private Random random = new Random();
-        public string TrainerName { get; set; }
-        List<PokeBalls> pokeBelt;
+        private const int MaxPokeBalls = 6;
+        private readonly  List<PokeBalls> pokeBelt;
+        private readonly Random random = new Random();
+        public string TrainerName { get; }
 
         public Trainer(string name)
         {
@@ -32,10 +33,10 @@ namespace PokemonBattleSimulator
         {
             // Add a new Pokeball to the trainer's belt
             pokeBelt.Add(pokeball);
-            if (pokeBelt.Count > 6)
+            if (pokeBelt.Count > MaxPokeBalls)
             {
                 // Ensure that the trainer's belt can only hold a maximum of 6 Pokeballs
-                throw new InvalidOperationException("Cannot add more than 6 Pokeballs to the trainer's belt.");
+                throw new InvalidOperationException($"Cannot add more than {MaxPokeBalls} Pokeballs to the trainer's belt.");
             }
 
         }
@@ -60,7 +61,7 @@ namespace PokemonBattleSimulator
             // Ensure that the index is within the valid range of 0 to 5
             if (index < 0 || index >= pokeBelt.Count)
             {
-                throw new ArgumentOutOfRangeException(nameof(index), "Index must be between 0 and 5.");
+                throw new ArgumentOutOfRangeException(nameof(index), $"Index must be between 0 and {pokeBelt.Count -1}.");
             }
             // Call the ClosePokeBall method of the PokeBalls class to return the Pokemon to the Pokeball
             Console.WriteLine($"{TrainerName} returns Pokeball {index + 1}:");
@@ -75,7 +76,7 @@ namespace PokemonBattleSimulator
             }
             else
             {
-                throw new ArgumentOutOfRangeException(nameof(index), "Index must be between 0 and 5.");
+                throw new ArgumentOutOfRangeException(nameof(index), $"Index must be between 0 and {pokeBelt.Count - 1}.");
             }
         }
     }
