@@ -17,16 +17,14 @@ namespace PokemonBattleSimulator
             totalBattles++;
             totalRounds += playdRoundsInThisBattle;
         }
-        public static void ShowScoreBorde()
+        public static void ShowScoreBoard()
         {
             Console.WriteLine("######################################");
-            Console.WriteLine("           Arane Scoreborde           ");
+            Console.WriteLine("           Arena Scoreboard           ");
             Console.WriteLine("######################################");
             Console.WriteLine($"Total Battles Fought {totalBattles}");
             Console.WriteLine($"Total Rounds Fought {totalRounds}");
             Console.WriteLine("######################################");
-
         }
-
     }
 }

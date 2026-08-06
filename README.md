@@ -36,3 +36,21 @@ How do we use inheritance in our code?
 a. We create a base class called `Pokemon` that contains common properties and methods shared by all Pokemon.
 b. We create child classes for specific Pokemon types (e.g., `Charmander`, `Squirtle`, `Bulbasaur`) that inherit from the `Pokemon` base class.
 c. The child classes can override or extend the functionality of the base class as needed, allowing for specialized behavior.
+
+# Cheatsheet P4
+What are static variables and methods?
+Static Variable: A single variable shared across all instances of a class.
+Static Method: A function you can call directly on the class without creating an object.
+ 
+Why do we use static variables and methods?
+We use static when a variable or method belongs to the class itself, not to a specific object.
+
+Because you don't need to use new to create an object first, you just call it directly using the class name (like Arena.totalBattles or Arena.ShowScoreBoard()).
+
+How do we use static variables and methods in our code?
+In my code, I used static in the Arena class like this:
+Declared them: I added static to variables and a method in Arena.cs:
+public static int totalBattles;
+public static void ShowScoreBoard()
+Used them: In Program.cs, I called the method directly using the class name without creating a new object:
+Arena.ShowScoreBoard();

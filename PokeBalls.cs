@@ -27,7 +27,7 @@ namespace PokemonBattleSimulator
         
         {
             isOpen = true;
-            Console.WriteLine("PokeBall is thrown and opened!");
+            // Console.WriteLine("PokeBall is thrown and opened!");
             ;
             if (Content != null)
             {
