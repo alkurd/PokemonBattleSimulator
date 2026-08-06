@@ -9,16 +9,16 @@ namespace PokemonBattleSimulator
     {
         // Properties of the PokeBalls class
         // hier gerbuikt de PokeBalls class een Charmander object als inhoud
-        public Pokemon Content { get;  private set;}
+        public readonly Pokemon Content;
 
 
-        
+
         public bool isOpen { get; private set; }
         // Constructor to initialize a new instance of the PokeBalls class with a Charmander object as content
 
-        public PokeBalls()
+        public PokeBalls(Pokemon content)
         {
-            Content = new Charmander("Charmander");
+            Content = content;
             isOpen = false;
         }
 

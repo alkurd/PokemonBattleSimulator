@@ -113,19 +113,13 @@ namespace PokemonBattleSimulator
 
         public int ComparePokemon(Pokemon ball1, Pokemon ball2)
         {
-            if (ball1.GetType() == ball2.GetType()) { return 0; }
+            if (ball1.Strength == ball2.Strength) { return 0; }
 
             if
-            (ball1 is Squirtle && ball2 is Bulbasaur ||
-            ball1 is Charmander && ball2 is Squirtle ||
-            ball1 is Bulbasaur && ball2 is Charmander) { return -1; }
+            (ball1.Strength == ball2.Weakness) { return 1; }
+             
 
-            if
-            (ball1 is Bulbasaur && ball2 is Squirtle ||
-            ball1 is Squirtle && ball2 is Charmander ||
-            ball1 is Charmander && ball2 is Bulbasaur) { return 1; }
-
-            return 0;
+            return -1;
         }
 
         public void ShowFinalScore(int trainer1Score, int trainer2Score)
