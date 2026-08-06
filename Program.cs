@@ -18,12 +18,12 @@ public class Program
             Console.WriteLine();
 
             Console.Write("Enter the name for trainer 1:");
-            String name1 = Console.ReadLine();
-            Trainer trainer1 = new Trainer(name1);
+            String name1 = Console.ReadLine() ??  "Ash";
+            Trainer trainer1 = new Trainer(name1) ;
             Console.WriteLine();
 
             Console.Write("Enter the name for trainer 1:");
-            String name2 = Console.ReadLine();
+            String name2 = Console.ReadLine() ?? "Gray";
             Trainer trainer2 = new Trainer(name2);
             Console.WriteLine();
 
@@ -32,7 +32,7 @@ public class Program
 
             Console.WriteLine();
             Console.WriteLine("Do you want to fight another battle in the arena? (y/n):");
-            String playAgina = Console.ReadLine();
+            String playAgina = Console.ReadLine() ?? "X";
             if (playAgina.ToLower() != "y" || playAgina.ToLower() != "yes")
             {
                 isRunning = false;

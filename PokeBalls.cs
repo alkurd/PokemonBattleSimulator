@@ -18,12 +18,13 @@ namespace PokemonBattleSimulator
 
         public PokeBalls()
         {
-            Content = new Pokemons("Charmander");
+            Content = new Charmander("Charmander");
             isOpen = false;
         }
 
         // Method to open the PokeBall and release the Charmander
         public void OpenPokeBall()
+        
         {
             isOpen = true;
             Console.WriteLine("PokeBall is thrown and opened!");

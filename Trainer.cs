@@ -21,16 +21,14 @@ namespace PokemonBattleSimulator
             for (int i = 0; i < 2; i++)
             {
                 // Add a new PokeBall with a Charmander, Squirtle, and Bulbasaur to the trainer's belt
-                AddPokeball(new PokeBalls { Content = new Pokemons($"Charmander{i + 1}") });
-                AddPokeball(new PokeBalls { Content = new Squirtle($"Squirtle{i + 1}") });
-                AddPokeball(new PokeBalls { Content = new Bulbasaur($"Bulbasaur{i + 1}") });
+                AddPokeballToTheBelt(new PokeBalls { Content = new Charmander($"Charmander{i + 1}") });
+                AddPokeballToTheBelt(new PokeBalls { Content = new Squirtle($"Squirtle{i + 1}") });
+                AddPokeballToTheBelt(new PokeBalls { Content = new Bulbasaur($"Bulbasaur{i + 1}") });
             }
             
         }
 
-
-
-        public void AddPokeball(PokeBalls pokeball)
+        public void AddPokeballToTheBelt(PokeBalls pokeball)
         {
             // Add a new Pokeball to the trainer's belt
             pokeBelt.Add(pokeball);

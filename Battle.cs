@@ -69,12 +69,12 @@ namespace PokemonBattleSimulator
                 return 0;
             }
 
-            if (ball1 is Squirtle && ball2 is Bulbasaur || ball1 is Pokemons && ball2 is Squirtle || ball1 is Bulbasaur && ball2 is Pokemons)
+            if (ball1 is Squirtle && ball2 is Bulbasaur || ball1 is Charmander && ball2 is Squirtle || ball1 is Bulbasaur && ball2 is Charmander)
             {
                 return -1;
             }
 
-            if (ball1 is Bulbasaur && ball2 is Squirtle || ball1 is Squirtle && ball2 is Pokemons || ball1 is Pokemons && ball2 is Bulbasaur)
+            if (ball1 is Bulbasaur && ball2 is Squirtle || ball1 is Squirtle && ball2 is Charmander || ball1 is Charmander && ball2 is Bulbasaur)
             {
                 return 1;
             }
