@@ -41,7 +41,7 @@ c. The child classes can override or extend the functionality of the base class 
 What are static variables and methods?
 Static Variable: A single variable shared across all instances of a class.
 Static Method: A function you can call directly on the class without creating an object.
- 
+
 Why do we use static variables and methods?
 We use static when a variable or method belongs to the class itself, not to a specific object.
 
@@ -54,3 +54,13 @@ public static int totalBattles;
 public static void ShowScoreBoard()
 Used them: In Program.cs, I called the method directly using the class name without creating a new object:
 Arena.ShowScoreBoard();
+
+# Cheatsheet P5
+Wat is encapsulation?
+Encapsulation hides a class's internal data from the outside, allowing changes only through controlled rules within the class
+Why do we use encapsulation?
+In the programming world, we protect the code from itself. Without encapsulation, it would be possible to change the code from anywhere. For example, using trainer.pokeBelt.Add(), a developer would be able to make it 10 instead of the wanted or fixed amount.
+How do we use encapsulation in our code?
+Data Protection: private fields and private set (e.g., Nickname, pokeBelt) allow outside code to read data, but prevent unauthorized changes.
+Enforcing Rules: Methods like AddPokeballToTheBelt() validate game logic internally (e.g., maximum of 6 Pokéballs) before updating data.
+Locking Down Classes: sealed class PokeBalls prevents class behavior from being altered through inheritance.

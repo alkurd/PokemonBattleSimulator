@@ -10,7 +10,7 @@ namespace PokemonBattleSimulator
     public abstract class Pokemon
     {
         // Properties of the Charmander class
-        public string Nickname { get; private set; }
+        public string Nickname { get; }
         public Elemant Strength { get; private set; }
         public Elemant Weakness { get; private set; }
         public enum Elemant

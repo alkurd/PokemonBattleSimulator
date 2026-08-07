@@ -33,10 +33,11 @@ public class Program
             Console.WriteLine();
             Console.WriteLine("Do you want to fight another battle in the arena? (y/n):");
             String playAgina = Console.ReadLine();
-            if (playAgina.ToLower() != "y")
+            if (!playAgina.Equals("y", StringComparison.CurrentCultureIgnoreCase))
             {
                 isRunning = false;
             }
+#pragma warning restore CS8602 // Dereference of a possibly null reference.
             Console.WriteLine("\nThanks for playing in the Pokemon Arena!");
 
         }
